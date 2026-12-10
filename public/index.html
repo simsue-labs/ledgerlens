@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LedgerLens — live x402 settlement feed</title>
+<style>
+  :root{--bg:#070a0f;--panel:#0e141c;--line:#1b2533;--fg:#e6edf7;--mut:#8ea3bd;--acc:#5eead4;--warn:#fbbf24;--bad:#f87171}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(900px 420px at 80% -10%,#0f1f2b 0%,var(--bg) 60%);color:var(--fg);font:15px/1.55 ui-sans-serif,system-ui,sans-serif}
+  .wrap{max-width:980px;margin:0 auto;padding:48px 20px}
+  .tag{display:inline-block;border:1px solid var(--line);color:var(--acc);border-radius:999px;padding:3px 11px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+  h1{font-size:34px;margin:14px 0 6px;letter-spacing:-.02em}
+  p.lead{color:var(--mut);margin:0 0 22px;max-width:70ch}
+  .stats{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:20px 0}
+  .stat{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--panel)}
+  .stat b{display:block;font-size:24px}
+  .stat small{color:var(--mut);font-size:11px;letter-spacing:.07em;text-transform:uppercase}
+  .feed{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .row{display:grid;grid-template-columns:86px 1fr 120px;gap:12px;padding:12px 16px;border-bottom:1px solid #121a24;align-items:center;animation:in .35s ease both}
+  .row:last-child{border-bottom:0}
+  .row .t{color:var(--mut);font:12px ui-monospace,Menlo,monospace}
+  .row .l{font-size:14px}
+  .row .l small{display:block;color:var(--mut);font:11px ui-monospace,Menlo,monospace}
+  .row .r{text-align:right;color:var(--acc);font:12px ui-monospace,Menlo,monospace}
+  .ev{opacity:.75}
+  .ev .r{color:var(--mut)}
+  @keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  button{background:var(--acc);color:#04231d;border:0;border-radius:10px;padding:11px 16px;font-weight:700;cursor:pointer}
+  button[disabled]{opacity:.6;cursor:default}
+  .bar{display:flex;gap:12px;align-items:center;margin:18px 0}
+  pre{background:#070a0f;border:1px solid var(--line);border-radius:10px;padding:10px;font:12px ui-monospace,Menlo,monospace;color:#b9cfea;overflow:auto;max-height:120px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="tag">FurlPay sandbox · x402 · USDC</span>
+  <h1>LedgerLens</h1>
+  <p class="lead">A live feed of x402 settlements: each payment as a line with its amount, fee, chain and simulator reference. Pulled from FurlPay's sandbox — no funds move, but the plumbing is the one production will use.</p>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="bar">
+    <button id="sim">Simulate a 1.00 USDC payment</button>
+    <button id="refresh">Refresh</button>
+    <span class="lead" id="updated"></span>
+  </div>
+
+  <div class="feed" id="feed"><div class="row"><div class="t">…</div><div class="l">loading</div><div class="r"></div></div></div>
+
+  <pre id="log"></pre>
+</div>
+<script src="/lens.js"></script>
+</body>
+</html>

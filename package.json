@@ -1,0 +1,8 @@
+{
+  "name": "ledgerlens",
+  "version": "0.1.0",
+  "description": "A live settlement explorer for x402 payments on FurlPay sandbox rails — feed, totals, and a one-click simulated payment to watch",
+  "type": "module",
+  "scripts": { "start": "node server.mjs", "test": "node --test" },
+  "license": "MIT"
+}
